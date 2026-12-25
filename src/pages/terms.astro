@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Syarat Penggunaan | ${SITE.name}`}
+  description="Syarat penggunaan resmi dan penafian edukasi non-medis aplikasi LeksiaCare."
+  canonicalPath="/terms"
+>
+  <article class="shell-wide pb-24 pt-14">
+    <div class="mx-auto max-w-3xl">
+      <header>
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand)]">
+          Syarat Penggunaan · Diperbarui {SITE.updatedAt}
+        </p>
+        <h1 class="mt-3 text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
+          Ketentuan Penggunaan & Penafian Edukasi
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+          Dengan menggunakan aplikasi Android <strong>{SITE.name}</strong> (
+          <code>{SITE.packageId}</code>) maupun situs ini, Anda menyetujui ketentuan di bawah ini.
+        </p>
+      </header>
+
+      <div class="mt-10 space-y-8 text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <section class="rounded-3xl border border-[var(--brand-border)] bg-[var(--brand-soft)] p-6">
+          <h2 class="text-lg font-bold text-[var(--ink-primary)]">1. Penafian Non-Medis</h2>
+          <p class="mt-2 text-[var(--ink-primary)]">
+            LeksiaCare adalah game latihan membaca untuk mendampingi anak berlatih di rumah atau di
+            sekolah. Aplikasi ini <strong>bukan alat diagnosis medis</strong> dan tidak menggantikan
+            pemeriksaan maupun terapi klinis dari psikolog, dokter anak, atau terapis wicara.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">2. Pendampingan Orang Tua & Wali</h2>
+          <p class="mt-2.5">
+            LeksiaCare ditujukan bagi anak usia 6 sampai 12 tahun di bawah pendampingan orang tua,
+            guru, atau terapis untuk mengatur durasi bermain yang sehat dan menyimpan rapor berkala.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">3. Penyimpanan Data Lokal</h2>
+          <p class="mt-2.5">
+            Karena seluruh progres disimpan di perangkat tanpa akun cloud, mencopot aplikasi akan
+            menghapus riwayat latihan. Simpan ekspor rapor Excel/PDF terlebih dahulu sebelum berganti
+            atau mereset perangkat.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">4. Kontak</h2>
+          <p class="mt-2.5">
+            Pertanyaan terkait penggunaan aplikasi atau kerja sama sekolah/klinik dapat dikirim ke{' '}
+            <a href={`mailto:${SITE.email}`} class="font-semibold text-[var(--brand)] underline">
+              {SITE.email}
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

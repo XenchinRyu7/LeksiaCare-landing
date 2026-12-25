@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CommunityBoard from '@components/CommunityBoard';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Komunitas Pendamping | ${SITE.name}`}
+  description="Ruang berbagi pengalaman dan usulan fitur untuk orang tua, guru SD, terapis, dan penguji LeksiaCare."
+  canonicalPath="/community"
+>
+  <section class="shell-wide pb-24 pt-14">
+    <div class="max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand)]">
+        Komunitas & Papan Masukan
+      </p>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+        Saling berbagi cerita dan usulan untuk latihan membaca anak
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+        LeksiaCare tumbuh dari cerita nyata orang tua, guru pendamping, dan terapis. Usulkan kata
+        latihan baru, bagikan kebiasaan belajar di rumah, atau beri masukan seputar tampilan rapor.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <CommunityBoard client:load />
+    </div>
+  </section>
+</BaseLayout>

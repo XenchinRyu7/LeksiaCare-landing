@@ -1,0 +1,73 @@
+---
+import { SITE } from '@data/site';
+---
+
+<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+  <div class="shell-wide py-16">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <a href="/" class="inline-flex items-center gap-3">
+          <img
+            src="/images/leksiacare-icon-512.png"
+            alt="Logo LeksiaCare"
+            width={42}
+            height={42}
+            class="h-10.5 w-10.5 rounded-xl border border-[var(--border-subtle)] object-cover"
+          />
+          <div>
+            <p class="text-lg font-bold tracking-tight text-[var(--ink-primary)]">{SITE.name}</p>
+            <p class="text-xs text-[var(--ink-muted)]">Game Latihan Membaca untuk Anak</p>
+          </div>
+        </a>
+
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
+          Teman latihan membaca harian untuk anak usia 6 sampai 12 tahun. Melatih huruf, spasi kata,
+          bunyi, dan suku kata secara bertahap tanpa iklan dan sepenuhnya bisa dimainkan offline.
+        </p>
+
+        <p class="mt-5 max-w-md text-xs leading-relaxed text-[var(--ink-muted)]">
+          Catatan: LeksiaCare adalah media latihan membaca pendamping di rumah atau sekolah, bukan
+          alat diagnosis medis pengganti psikolog maupun terapis wicara.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-3 lg:col-span-7">
+        <div>
+          <h2 class="text-sm font-semibold text-[var(--ink-primary)]">Produk</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+            <li><a href="/#coba-langsung" class="hover:text-[var(--brand)]">Coba 4 Mode Latihan</a></li>
+            <li><a href="/#cara-belajar" class="hover:text-[var(--brand)]">Cara Kerja Adaptif</a></li>
+            <li><a href="/#rapor-anak" class="hover:text-[var(--brand)]">Pantau & Cetak Rapor</a></li>
+            <li><a href="/beta" class="hover:text-[var(--brand)]">Uji Coba Android</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-semibold text-[var(--ink-primary)]">Bacaan & Ruang Diskusi</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+            <li><a href="/blog" class="hover:text-[var(--brand)]">Blog Edukasi</a></li>
+            <li><a href="/community" class="hover:text-[var(--brand)]">Komunitas Pendamping</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-semibold text-[var(--ink-primary)]">Privasi & Kontak</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+            <li><a href="/privacy" class="hover:text-[var(--brand)]">Kebijakan Privasi</a></li>
+            <li><a href="/terms" class="hover:text-[var(--brand)]">Syarat Penggunaan</a></li>
+            <li>
+              <a href={`mailto:${SITE.email}`} class="hover:text-[var(--brand)]">
+                Hubungi Pengembang
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 {SITE.name} oleh {SITE.developer}.</p>
+      <p>Terakhir diperbarui {SITE.updatedAt}</p>
+    </div>
+  </div>
+</footer>

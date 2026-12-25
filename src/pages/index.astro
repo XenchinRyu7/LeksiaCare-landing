@@ -1,0 +1,167 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroSection from '@components/HeroSection';
+import RealScreensGallery from '@components/RealScreensGallery';
+import InteractiveGameStage from '@components/InteractiveGameStage';
+import AdaptiveJourney from '@components/AdaptiveJourney';
+import ParentMonitoringSection from '@components/ParentMonitoringSection';
+import FaqAccordion from '@components/FaqAccordion';
+import ClosedTestingForm from '@components/ClosedTestingForm';
+import { BLOG_ARTICLES } from '@data/blog';
+import { FAQS, SITE } from '@data/site';
+
+const featuredArticles = BLOG_ARTICLES.slice(0, 3);
+---
+
+<BaseLayout
+  title={`${SITE.name} | Teman Latihan Membaca untuk Anak Disleksia`}
+  description="Game latihan membaca untuk anak usia 6 sampai 12 tahun dengan kesulitan membaca dan disleksia. Melatih huruf, spasi kata, bunyi, dan suku kata secara bertahap, 100% offline dan tanpa iklan."
+  canonicalPath="/"
+  transparentNav={true}
+>
+  <!-- 1. Full-Bleed Cinematic Hero with Real App Preview -->
+  <HeroSection client:load />
+
+  <!-- 2. Full-Width Real In-Game Screenshots Gallery (8 Screens) -->
+  <RealScreensGallery client:visible />
+
+  <!-- 3. Full-Width Interactive 4-Mode Game Stage -->
+  <InteractiveGameStage client:visible />
+
+  <!-- 3. Full-Width Adaptive Tempo Section -->
+  <AdaptiveJourney client:visible />
+
+  <!-- 4. Full-Width Parent Monitoring & Printable Report Section -->
+  <ParentMonitoringSection client:visible />
+
+  <!-- 5. Full-Width Editorial Blog Highlights -->
+  <section class="w-full border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-20 lg:py-28">
+    <div class="shell-wide">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand)]">
+            Blog & Panduan Pendampingan
+          </p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl">
+            Bacaan hangat untuk orang tua, guru SD, dan terapis
+          </h2>
+        </div>
+        <a
+          href="/blog"
+          class="btn-tactile inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+        >
+          Lihat Semua Artikel
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-12">
+        {featuredArticles[0] && (
+          <article class="card-lift flex flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:col-span-6">
+            <div class="aspect-[16/9] overflow-hidden bg-[var(--bg-subtle)]">
+              <img
+                src={featuredArticles[0].coverImage}
+                alt={featuredArticles[0].coverAlt}
+                width={1280}
+                height={720}
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-7">
+              <div>
+                <p class="text-xs font-bold text-[var(--brand)]">
+                  {featuredArticles[0].category} · {featuredArticles[0].readingTime}
+                </p>
+                <h3 class="mt-2.5 text-2xl font-bold leading-snug text-[var(--ink-primary)]">
+                  <a href={`/blog/${featuredArticles[0].slug}`} class="hover:text-[var(--brand)]">
+                    {featuredArticles[0].title}
+                  </a>
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {featuredArticles[0].excerpt}
+                </p>
+              </div>
+              <div class="mt-6 border-t border-[var(--border-subtle)] pt-4">
+                <a
+                  href={`/blog/${featuredArticles[0].slug}`}
+                  class="text-sm font-bold text-[var(--brand)] hover:underline"
+                >
+                  Baca selengkapnya
+                </a>
+              </div>
+            </div>
+          </article>
+        )}
+
+        <div class="flex flex-col gap-6 lg:col-span-6">
+          {featuredArticles.slice(1).map((article) => (
+            <article class="card-lift flex flex-1 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-7">
+              <div>
+                <p class="text-xs font-bold text-[var(--brand)]">
+                  {article.category} · {article.readingTime}
+                </p>
+                <h3 class="mt-2 text-xl font-bold leading-snug text-[var(--ink-primary)]">
+                  <a href={`/blog/${article.slug}`} class="hover:text-[var(--brand)]">
+                    {article.title}
+                  </a>
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {article.excerpt}
+                </p>
+              </div>
+              <div class="mt-5 border-t border-[var(--border-subtle)] pt-4">
+                <a
+                  href={`/blog/${article.slug}`}
+                  class="text-xs font-bold text-[var(--brand)] hover:underline"
+                >
+                  Baca selengkapnya
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Full-Width Community + Uji Coba Android + FAQ -->
+  <section class="w-full bg-[var(--bg-canvas)] py-20 lg:py-28">
+    <div class="shell-wide grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div class="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-7 sm:p-9 lg:col-span-7">
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand)]">
+          Uji Coba Tertutup Android
+        </p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-[var(--ink-primary)]">
+          Coba LeksiaCare lebih awal bersama buah hati Anda
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          Daftarkan email akun Google Play Anda untuk mengikuti uji coba gratis selama 14 hari
+          sebelum rilis publik. Semua fitur terbuka penuh, tanpa iklan, dan bisa dimainkan offline.
+        </p>
+
+        <div class="mt-6">
+          <ClosedTestingForm client:visible />
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--ink-secondary)]">
+          <span>Ingin berbagi cerita atau usulkan kata latihan baru?</span>
+          <a href="/community" class="font-bold text-[var(--brand)] hover:underline">
+            Gabung Ruang Komunitas
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand)]">
+          Pertanyaan Umum
+        </p>
+        <h2 class="mt-3 text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
+          Hal yang sering ditanyakan orang tua
+        </h2>
+        <div class="mt-6">
+          <FaqAccordion client:visible items={FAQS} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

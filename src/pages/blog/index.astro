@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BlogExplorer from '@components/BlogExplorer';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Blog Edukasi Membaca | ${SITE.name}`}
+  description="Artikel praktis untuk orang tua, guru SD, dan terapis mengenai latihan bunyi suku kata, pengenalan huruf, spasi kata, dan kebiasaan belajar membaca di rumah."
+  canonicalPath="/blog"
+>
+  <section class="shell-wide pb-24 pt-14">
+    <div class="max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand)]">
+        Blog Edukasi & Panduan
+      </p>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+        Panduan mendampingi anak belajar membaca dengan tenang
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+        Tulisan praktis tentang latihan bunyi suku kata, huruf cermin, spasi kata, dan rutinitas
+        singkat 10 menit di rumah tanpa membuat anak lelah atau tertekan.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <BlogExplorer client:load />
+    </div>
+  </section>
+</BaseLayout>

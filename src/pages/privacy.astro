@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Kebijakan Privasi | ${SITE.name}`}
+  description="Kebijakan Privasi resmi aplikasi Android LeksiaCare: penyimpanan 100% lokal di perangkat, tanpa iklan, tanpa pelacakan, dan mematuhi kebijakan perlindungan anak Google Play."
+  canonicalPath="/privacy"
+>
+  <article class="shell-wide pb-24 pt-14">
+    <div class="mx-auto max-w-3xl">
+      <header>
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand)]">
+          Kebijakan Privasi · Berlaku {SITE.updatedAt}
+        </p>
+        <h1 class="mt-3 text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
+          Privasi anak tetap berada sepenuhnya di perangkat Anda.
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+          Kebijakan Privasi ini berlaku untuk aplikasi Android <strong>{SITE.name}</strong> (
+          <code>{SITE.packageId}</code>) yang dikembangkan oleh {SITE.developer}, serta dirancang
+          untuk mematuhi Kebijakan Keluarga (Google Play Families Policy).
+        </p>
+      </header>
+
+      <section class="mt-8 rounded-3xl border border-[var(--brand-border)] bg-[var(--brand-soft)] p-6">
+        <h2 class="text-lg font-bold text-[var(--ink-primary)]">Ringkasan Singkat</h2>
+        <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+          <li>• Seluruh profil anak dan riwayat latihan disimpan 100% lokal di perangkat Anda.</li>
+          <li>• Kami tidak mengoperasikan server pengguna dan tidak mengumpulkan, menyimpan, atau menjual data pribadi anak.</li>
+          <li>• Aplikasi bebas iklan (termasuk iklan personalisasi) dan bebas SDK pelacakan pihak ketiga.</li>
+          <li>• Profil dan riwayat bisa dihapus permanen kapan saja langsung dari aplikasi.</li>
+        </ul>
+      </section>
+
+      <div class="mt-10 space-y-8 text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">1. Data yang Disimpan di Perangkat</h2>
+          <p class="mt-2.5">
+            Untuk memisahkan progres beberapa anak dalam satu perangkat, aplikasi menyimpan nama
+            panggilan, pilihan usia (6 sampai 12 tahun), jenis kelamin, serta catatan hasil latihan
+            secara lokal di penyimpanan privat aplikasi pada perangkat Android pengguna. Informasi
+            tersebut tidak pernah dikirim ke server pengembang maupun pihak ketiga.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">2. Penyesuaian Soal Tanpa Koneksi Internet</h2>
+          <p class="mt-2.5">
+            Penyesuaian tingkat kesulitan berjalan sepenuhnya secara offline langsung di dalam
+            perangkat anak sehingga tidak ada pertukaran data melalui internet selama anak berlatih.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">3. Ekspor Rapor Excel (CSV) dan PDF</h2>
+          <p class="mt-2.5">
+            Menu Pengaturan menyediakan opsi ekspor rapor agar orang tua atau terapis dapat menyimpan
+            atau membagikan laporan perkembangan. Ekspor hanya berjalan atas perintah langsung
+            pengguna melalui menu berbagi bawaan sistem Android.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">4. Izin Perangkat & Perlindungan Anak</h2>
+          <p class="mt-2.5">
+            LeksiaCare tidak meminta akses kamera, mikrofon, lokasi GPS, kontak, maupun SMS. Orang
+            tua dapat menghapus profil anak kapan saja melalui halaman Continue Game atau dengan
+            menghapus pemasangan aplikasi dari perangkat.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--ink-primary)]">5. Kontak Pengembang</h2>
+          <p class="mt-2.5">
+            Jika ada pertanyaan mengenai kebijakan privasi ini, silakan hubungi pengembang di{' '}
+            <a href={`mailto:${SITE.email}`} class="font-semibold text-[var(--brand)] underline">
+              {SITE.email}
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
