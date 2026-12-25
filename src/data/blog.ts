@@ -4,6 +4,7 @@ export interface BlogArticle {
   excerpt: string;
   category: 'Fonologis' | 'Visual' | 'Panduan Orang Tua' | 'Cerita Produk';
   publishedAt: string;
+  isoDate: string;
   readingTime: string;
   author: string;
   coverImage: string;
@@ -31,6 +32,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Kesulitan membaca tidak selalu datang dari satu penyebab saja. Kenali perbedaan latihan bunyi suku kata dan latihan pengenalan huruf agar pendampingan di rumah lebih tepat.',
     category: 'Fonologis',
     publishedAt: '22 Desember 2026',
+    isoDate: '2026-12-22',
     readingTime: '5 menit baca',
     author: 'Tim Edukasi LeksiaCare',
     coverImage: '/images/screenshots/07-fonologis-blending.webp',
@@ -70,6 +72,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Setiap anak belajar dengan kecepatan berbeda. Begini cara LeksiaCare menjaga agar soal tidak terasa terlalu mudah hingga membosankan, tetapi juga tidak terlalu sulit hingga membuat anak menyerah.',
     category: 'Cerita Produk',
     publishedAt: '20 Desember 2026',
+    isoDate: '2026-12-20',
     readingTime: '4 menit baca',
     author: 'Saeful Rohman',
     coverImage: '/images/screenshots/04-level-map.webp',
@@ -102,6 +105,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Kunci kemajuan membaca anak bukanlah belajar berjam-jam, melainkan kebiasaan singkat yang hangat, konsisten, dan bebas rasa malu.',
     category: 'Panduan Orang Tua',
     publishedAt: '18 Desember 2026',
+    isoDate: '2026-12-18',
     readingTime: '5 menit baca',
     author: 'Tim Edukasi LeksiaCare',
     coverImage: '/images/screenshots/01-homescreen.webp',
@@ -134,6 +138,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Penjelasan sederhana tentang huruf yang tampak saling berimpitan dan bagaimana latihan spasi kata serta huruf besar membantu mata anak lebih rileks.',
     category: 'Visual',
     publishedAt: '15 Desember 2026',
+    isoDate: '2026-12-15',
     readingTime: '4 menit baca',
     author: 'Tim Edukasi LeksiaCare',
     coverImage: '/images/screenshots/06-visual-spacing.webp',

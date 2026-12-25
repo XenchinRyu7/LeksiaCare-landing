@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leksiacare.saefulrohman.dev/sitemap-index.xml

@@ -11,6 +11,50 @@ import { BLOG_ARTICLES } from '@data/blog';
 import { FAQS, SITE } from '@data/site';
 
 const featuredArticles = BLOG_ARTICLES.slice(0, 3);
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE.name,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Android 8.0+',
+    inLanguage: 'id-ID',
+    url: SITE.domain,
+    image: `${SITE.domain}/images/og-leksiacare.jpg`,
+    description:
+      'Game latihan membaca untuk anak usia 6 sampai 12 tahun dengan kesulitan membaca dan disleksia. Melatih huruf, spasi kata, bunyi, dan suku kata secara bertahap dan 100% offline.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'IDR',
+    },
+    screenshot: [
+      `${SITE.domain}/images/screenshots/01-homescreen.webp`,
+      `${SITE.domain}/images/screenshots/05-visual-letter.webp`,
+      `${SITE.domain}/images/screenshots/06-visual-spacing.webp`,
+      `${SITE.domain}/images/screenshots/07-fonologis-blending.webp`,
+      `${SITE.domain}/images/screenshots/08-fonologis-segmenting.webp`,
+      `${SITE.domain}/images/screenshots/02-settings-dashboard.webp`,
+    ],
+    author: {
+      '@type': 'Person',
+      name: 'Saeful Rohman',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
@@ -18,6 +62,7 @@ const featuredArticles = BLOG_ARTICLES.slice(0, 3);
   description="Game latihan membaca untuk anak usia 6 sampai 12 tahun dengan kesulitan membaca dan disleksia. Melatih huruf, spasi kata, bunyi, dan suku kata secara bertahap, 100% offline dan tanpa iklan."
   canonicalPath="/"
   transparentNav={true}
+  jsonLd={homeJsonLd}
 >
   <!-- 1. Full-Bleed Cinematic Hero with Real App Preview -->
   <HeroSection client:load />

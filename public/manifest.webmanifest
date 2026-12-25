@@ -1,0 +1,17 @@
+{
+  "name": "LeksiaCare",
+  "short_name": "LeksiaCare",
+  "description": "Game latihan membaca untuk anak usia 6 sampai 12 tahun dengan kesulitan membaca dan disleksia.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#080b0c",
+  "theme_color": "#0e8a7e",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "/images/leksiacare-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
